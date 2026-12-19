@@ -53,7 +53,7 @@ export default function App() {
       <aside className="sidebar" aria-label="Main navigation">
         <NavLink to="/" className="brand" aria-label="YouTube Ad Block App home">
           <span className="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8v12.4L18 12 8 5.8Z" /></svg></span>
-          <span className="brand-name">yt<span>adblock</span></span>
+          <span className="brand-name">add<span>block</span></span>
         </NavLink>
 
         <p className="nav-caption">Workspace</p>
