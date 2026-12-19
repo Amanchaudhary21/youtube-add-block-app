@@ -7,7 +7,9 @@ import History from './pages/History';
 import Favorites from './pages/Favorites';
 import Playlists from './pages/Playlists';
 import Settings from './pages/Settings';
-import { useUI } from './store';
+import { useCloud, useUI } from './store';
+import AccountCard from './components/AccountCard';
+import { initSync } from './sync';
 import { pv, unwrap } from './api';
 
 const links = [
@@ -27,6 +29,8 @@ export default function App() {
   const location = useLocation();
   const show = useUI(s => s.show);
   const toast = useUI(s => s.toast);
+  const dataVersion = useCloud(s => s.dataVersion);
+  useEffect(() => { void initSync(); }, []);
   const page = links.find(link => link.to === location.pathname)?.label ?? (location.pathname === '/watch' ? 'Now playing' : 'Workspace');
 
   useEffect(() => {
@@ -63,11 +67,7 @@ export default function App() {
         </nav>
 
         <div className="sidebar-spacer" />
-        <section className="privacy-card">
-          <div className="privacy-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 19 6v5.3c0 4.4-2.9 7.7-7 9.7-4.1-2-7-5.3-7-9.7V6l7-3Z" /><path d="m9 12 2 2 4-4" /></svg></div>
-          <div><strong>Your space, your rules</strong><span>Private by default</span></div>
-          <span className="privacy-dot" />
-        </section>
+        <AccountCard />
         <NavLink to="/settings" aria-label="Settings" className={({ isActive }) => `nav-link settings-link${isActive ? ' active' : ''}`}>
           <Icon path="M12 8.3a3.7 3.7 0 1 0 0 7.4 3.7 3.7 0 0 0 0-7.4ZM19.4 13.5a7.7 7.7 0 0 0 0-3l1.5-1.2-1.6-2.8-1.8.7a7.5 7.5 0 0 0-2.6-1.5L14.6 4h-3.2l-.3 1.8a7.5 7.5 0 0 0-2.6 1.5l-1.8-.7-1.6 2.8L6.6 11a7.7 7.7 0 0 0 0 3l-1.5 1.2 1.6 2.8 1.8-.7a7.5 7.5 0 0 0 2.6 1.5l.3 1.8h3.2l.3-1.8a7.5 7.5 0 0 0 2.6-1.5l1.8.7 1.6-2.8-1.5-1.2Z" />
           <span>Settings</span>
@@ -87,7 +87,7 @@ export default function App() {
           </div>
         </header>
         <div className="page-scroll">
-          <Routes>
+          <Routes key={dataVersion}>
             <Route path="/" element={<Home />} />
             <Route path="/search" element={<Search />} />
             <Route path="/watch" element={<Watch />} />

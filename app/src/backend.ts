@@ -39,6 +39,22 @@ function save(d: Data) {
   d.videos = d.videos.filter(v => used.has(v.id));
   try { localStorage.setItem(KEY, JSON.stringify(d)); }
   catch { throw new AppError('PV-STORE-FULL', 'Browser storage is full. Clear some history and try again.'); }
+  onSave?.(d);
+}
+
+// ---------- cloud sync hooks (used by sync.ts when signed in with Google) ----------
+let onSave: ((d: Data) => void) | null = null;
+export const setSaveListener = (fn: ((d: Data) => void) | null) => { onSave = fn; };
+export const getData = (): Data => load();
+/** Replace the library with another copy, keeping this device's API key and error log. */
+export function replaceData(next: Data, notify = false) {
+  const cur = load();
+  const settings = { ...next.settings };
+  if (cur.settings.youtube_api_key) settings.youtube_api_key = cur.settings.youtube_api_key; else delete settings.youtube_api_key;
+  cache = { ...next, settings, logs: cur.logs };
+  const listener = onSave;
+  if (!notify) onSave = null; // a copy that came from the cloud does not need to go back up
+  try { save(cache); } finally { onSave = listener; }
 }
 const nextId = (d: Data) => ++d.seq;
 

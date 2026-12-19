@@ -1,10 +1,13 @@
 import { ChangeEvent, FormEvent, useEffect, useRef, useState } from 'react';
 import { pv, unwrap } from '../api';
 import type { LogRow, SettingsInfo } from '../types';
-import { useUI } from '../store';
+import { useCloud, useUI } from '../store';
+import { signIn, signOutUser, syncAvailable } from '../sync';
+import { GoogleIcon } from '../components/AccountCard';
 
 export default function Settings() {
   const show = useUI(s => s.show);
+  const account = useCloud(s => s.account);
   const [s, setS] = useState<SettingsInfo | null>(null);
   const [key, setKey] = useState('');
   const [logs, setLogs] = useState<LogRow[]>([]);
@@ -49,6 +52,18 @@ export default function Settings() {
           <button disabled={!key && !s.hasApiKey}>{key ? 'Save' : 'Remove key'}</button>
         </form>
         <p className="sub">Create a free key in Google Cloud Console → enable "YouTube Data API v3". The key is stored only {where} and sent only to Google.{!mysql && " Restrict it to this website's address in the console."}</p>
+      </section>
+
+      <section className="panel"><h2>Account &amp; sync</h2>
+        {mysql ? <p className="sub">Google sign-in sync works on the website version. This PC version keeps data in MySQL.</p>
+          : !syncAvailable ? <p className="sub">Sign in with Google is not set up for this website yet. The owner adds the Firebase settings once (see SETUP-LOGIN.md in the project).</p>
+          : account ? <>
+              <p className="sub">Signed in as <strong>{account.email}</strong>. Your history, favorites and playlists are the same on every phone and computer signed in with this Google account. The API key stays on each device.</p>
+              <div className="row"><button className="ghost" onClick={() => void signOutUser()}>Sign out</button></div>
+            </> : <>
+              <p className="sub">Sign in with your Google (Gmail) account to see the same history, favorites and playlists on every device.</p>
+              <div className="row"><button className="google-btn" onClick={() => void signIn()}><GoogleIcon /> Sign in with Google</button></div>
+            </>}
       </section>
 
       <section className="panel"><h2>Appearance</h2>
