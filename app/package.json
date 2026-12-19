@@ -1,8 +1,8 @@
 {
-  "name": "pureview",
+  "name": "youtube-ad-block-app",
   "version": "1.0.0",
   "private": true,
-  "description": "PureView - Personal Video Library (web)",
+  "description": "YouTube Ad Block App - watch YouTube with fewer ads (web)",
   "type": "module",
   "scripts": {
     "dev": "concurrently -k -n api,web -c blue,green \"npm:server\" \"vite --mode mysql\"",

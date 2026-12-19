@@ -24,7 +24,7 @@ export default function Settings() {
       const json = await unwrap(pv().settings.exportData());
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
-      a.download = `pureview-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `youtube-ad-block-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click(); URL.revokeObjectURL(a.href);
       show('Backup downloaded');
     } catch (x) { err(x); }
@@ -69,7 +69,7 @@ export default function Settings() {
         <p className="sub">Storage: <strong>{mysql ? 'MySQL (this PC)' : 'this browser'}</strong>. Your history, favorites and playlists are saved {where}.
           {mysql ? ' Backups use the same file format as the website, so you can move data between them.' : ' Clearing site data deletes them, so download a backup now and then.'}</p>
       </section>
-      <p className="sub">PUREVIEW 1.0.0</p>
+      <p className="sub">YouTube Ad Block App 1.1.0</p>
     </>
   );
 }

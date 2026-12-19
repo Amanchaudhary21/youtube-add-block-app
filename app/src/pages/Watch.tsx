@@ -39,7 +39,8 @@ export default function Watch() {
   return (
     <>
       <div className="player">
-        <iframe title="YouTube player" src={`https://www.youtube.com/embed/${id}?autoplay=1&rel=0`}
+        {/* privacy-enhanced player: no tracking cookies, and usually fewer ads than youtube.com */}
+        <iframe title="YouTube player" src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1`}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
       </div>
       <h1 className="wtitle">{video.title ?? 'Now playing'}</h1>
@@ -52,8 +53,9 @@ export default function Watch() {
         </select>
         <button className="ghost" onClick={() => unwrap(pv().openExternal(video.video_url)).catch(e => show((e as Error).message, 'err'))}>Open on YouTube</button>
       </div>
-      <p className="sub">Playback uses YouTube's official player, so YouTube's own ads and rules apply.
-        If the player says the video is unavailable, its owner has turned off playback on other sites. Use "Open on YouTube".</p>
+      <p className="sub">Playback uses YouTube's privacy-enhanced player (no tracking cookies, usually fewer ads). A website cannot remove ads inside
+        YouTube's player itself; for that, add the free uBlock Origin extension to your browser. If the player says the video is unavailable,
+        its owner has turned off playback on other sites. Use "Open on YouTube".</p>
     </>
   );
 }

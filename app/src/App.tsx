@@ -47,9 +47,9 @@ export default function App() {
   return (
     <div className="shell">
       <aside className="sidebar" aria-label="Main navigation">
-        <NavLink to="/" className="brand" aria-label="PureView home">
+        <NavLink to="/" className="brand" aria-label="YouTube Ad Block App home">
           <span className="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8v12.4L18 12 8 5.8Z" /></svg></span>
-          <span className="brand-name">pure<span>view</span></span>
+          <span className="brand-name">yt<span>adblock</span></span>
         </NavLink>
 
         <p className="nav-caption">Workspace</p>
@@ -77,11 +77,12 @@ export default function App() {
 
       <main className="content">
         <header className="topbar">
-          <div className="topbar-title"><span>YOUR PERSONAL VIDEO SPACE</span><strong>{page}</strong></div>
+          <div className="topbar-title"><span>YOUTUBE AD BLOCK APP</span><strong>{page}</strong></div>
           <div className="topbar-actions">
             <button className="quick-search" onClick={() => nav('/search')} aria-label="Search videos (Ctrl+K)">
               <Icon path={links[1].icon} /><span>Search videos</span><kbd>Ctrl K</kbd>
             </button>
+            <a className="yt-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube in a new tab">YouTube ↗</a>
             <span className="privacy-status"><i /> Local &amp; private</span>
           </div>
         </header>

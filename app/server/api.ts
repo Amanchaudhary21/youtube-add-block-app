@@ -121,7 +121,7 @@ export const handlers: Record<string, Handler> = {
     let parsed: unknown;
     try { parsed = JSON.parse(String(json)); } catch { throw new AppError('PV-IMP-001', 'That file is not valid JSON.'); }
     const r = DataSchema.safeParse(parsed);
-    if (!r.success) throw new AppError('PV-IMP-002', 'That file is not a PureView backup.');
+    if (!r.success) throw new AppError('PV-IMP-002', 'That file is not a YouTube Ad Block App backup.');
     const d = r.data;
     await transaction(async c => {
       const bulk = async (sql: string, values: unknown[][]) => { if (values.length) await c.query(sql, [values]); };

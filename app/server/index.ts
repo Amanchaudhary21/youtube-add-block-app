@@ -80,7 +80,7 @@ const server = http.createServer((req, res) => {
 
 initDb().then(info => {
   server.listen(PORT, HOST, () => {
-    console.log(`PureView API: MySQL ${info.user}@${info.host}:${info.port}/${info.database}`);
+    console.log(`YouTube Ad Block App API: MySQL ${info.user}@${info.host}:${info.port}/${info.database}`);
     console.log(`Listening on http://localhost:${PORT}${fs.existsSync(STATIC_DIR) ? '  (open this in your browser)' : ''}`);
   });
 }).catch(err => {

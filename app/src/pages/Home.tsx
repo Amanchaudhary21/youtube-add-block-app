@@ -4,6 +4,8 @@ import { pv, unwrap } from '../api';
 import type { Playlist, Video } from '../types';
 import VideoCard, { Empty, Grid } from '../components/VideoCard';
 import { useUI } from '../store';
+import YouTubeBridge from '../components/YouTubeBridge';
+import { parsePlaylistId, parseYouTubeId } from '../validation';
 
 const topics = ['Technology', 'Design', 'Music', 'Learning', 'Documentaries'];
 
@@ -53,8 +55,12 @@ export default function Home() {
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (!q.trim()) return;
-    nav(`/search?q=${encodeURIComponent(q.trim())}`);
+    const text = q.trim();
+    if (!text) return;
+    // a single video link goes straight to the player
+    const id = parseYouTubeId(text);
+    if (id && !parsePlaylistId(text)) { nav(`/watch?v=${id}`); return; }
+    nav(`/search?q=${encodeURIComponent(text)}`);
   };
 
   return (
@@ -62,8 +68,8 @@ export default function Home() {
       <section className="hero">
         <div className="hero-copy">
           <p className="eyebrow"><span className="eyebrow-dot" /> A quieter corner of the internet</p>
-          <h1>Your videos.<br /><span>Your way.</span></h1>
-          <p className="hero-description">Find something worth watching, pick up where you left off, and keep your library close.</p>
+          <h1>YouTube videos.<br /><span>Fewer ads.</span></h1>
+          <p className="hero-description">Paste a YouTube link or search, and watch in a clean, privacy-enhanced player. Jump to YouTube and bring any video back here in one click.</p>
           <form className="hero-search" onSubmit={submit}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
             <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search videos or paste a YouTube link" aria-label="Search videos" />
@@ -76,14 +82,14 @@ export default function Home() {
           <div className="art-orbit orbit-one" />
           <div className="art-orbit orbit-two" />
           <div className="art-window">
-            <div className="art-window-bar"><i /><i /><i /><span>pureview / now playing</span></div>
+            <div className="art-window-bar"><i /><i /><i /><span>youtube ad block / now playing</span></div>
             <div className="art-video">
               <div className="art-mountain mountain-back" />
               <div className="art-mountain mountain-front" />
               <div className="art-play"><svg viewBox="0 0 24 24"><path d="M8.5 5.8v12.4L18 12 8.5 5.8Z" /></svg></div>
               <div className="art-progress"><i /></div>
             </div>
-            <div className="art-meta"><span className="art-avatar">P</span><span><b>A little more space to focus</b><small>Your next favorite is out there.</small></span><i className="art-favorite">♥</i></div>
+            <div className="art-meta"><span className="art-avatar">Y</span><span><b>Watch with fewer interruptions</b><small>Your next favorite is out there.</small></span><i className="art-favorite">♥</i></div>
           </div>
           <div className="art-tag"><span>✦</span> YOUR PERSONAL LIBRARY</div>
         </div>
@@ -95,6 +101,8 @@ export default function Home() {
         <div className="stat-item"><span className="stat-icon mint">▤</span><span><strong>{loading ? '—' : pls.length}</strong><small>Your playlists</small></span></div>
         <div className="stat-local"><span /> Synced to this device</div>
       </div>
+
+      <YouTubeBridge />
 
       <section className="home-section topic-section">
         <div className="section-heading">

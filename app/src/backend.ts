@@ -7,7 +7,7 @@ import { API_KEY_RE, clearSearchCache, searchYouTube } from './youtube';
 
 // All data lives in this browser's localStorage. Nothing is sent anywhere except
 // YouTube/Google API requests made directly from the browser.
-const KEY = 'pureview:v1';
+const KEY = 'pureview:v1'; // old app name kept so saved history and favorites are not lost
 
 // loose on purpose: a stored blob that fails a strict check must not be thrown away
 const StoredSchema = z.object({
@@ -185,7 +185,7 @@ export const backend: PvApi = {
       let parsed: unknown;
       try { parsed = JSON.parse(json); } catch { throw new AppError('PV-IMP-001', 'That file is not valid JSON.'); }
       const r = DataSchema.safeParse(parsed);
-      if (!r.success) throw new AppError('PV-IMP-002', 'That file is not a PureView backup.');
+      if (!r.success) throw new AppError('PV-IMP-002', 'That file is not a YouTube Ad Block App backup.');
       const key = load().settings.youtube_api_key;
       const next = r.data as Data;
       if (key && !next.settings.youtube_api_key) next.settings.youtube_api_key = key;

@@ -1,14 +1,14 @@
 import type { PvApi, Result } from './types';
 import { backend } from './backend';
 
-// Talks to the local PureView server (server/index.ts), which stores everything in MySQL.
+// Talks to the local YouTube Ad Block App server (server/index.ts), which stores everything in MySQL.
 const rpc = (method: string) => async (...args: unknown[]): Promise<Result<any>> => {
   try {
     const r = await fetch('/api/rpc', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ method, args }) });
     if (!r.ok) throw new Error(String(r.status));
     return await r.json();
   } catch {
-    return { ok: false, error: { code: 'PV-API-OFFLINE', message: 'Cannot reach the PureView server. Start it with "npm run dev" (check the terminal for MySQL errors).' } };
+    return { ok: false, error: { code: 'PV-API-OFFLINE', message: 'Cannot reach the YouTube Ad Block App server. Start it with "npm run dev" (check the terminal for MySQL errors).' } };
   }
 };
 
