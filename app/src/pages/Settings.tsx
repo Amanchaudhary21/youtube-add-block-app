@@ -4,6 +4,7 @@ import type { LogRow, SettingsInfo } from '../types';
 import { useCloud, useUI } from '../store';
 import { signIn, signOutUser, syncAvailable } from '../sync';
 import { GoogleIcon } from '../components/AccountCard';
+import YouTubeConnect from '../components/YouTubeConnect';
 
 export default function Settings() {
   const show = useUI(s => s.show);
@@ -45,6 +46,8 @@ export default function Settings() {
   return (
     <>
       <h1>Settings</h1>
+      <YouTubeConnect />
+
       <section className="panel"><h2>YouTube search</h2>
         <p className="sub">Status: {s.hasApiKey ? `API key saved ${where} (never shown again)` : 'no key. Pasting a video link still works.'}</p>
         <form className="searchbar" onSubmit={saveKey}>

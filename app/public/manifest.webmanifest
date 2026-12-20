@@ -1,0 +1,19 @@
+{
+  "name": "YouTube Ad Block App",
+  "short_name": "Ad Block App",
+  "description": "Watch YouTube videos in a clean, privacy-enhanced player with fewer ads.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141824",
+  "theme_color": "#141824",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "GET",
+    "params": { "title": "title", "text": "text", "url": "url" }
+  }
+}

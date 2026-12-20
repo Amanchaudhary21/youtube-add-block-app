@@ -422,3 +422,9 @@ button.account-card:hover:not(:disabled) { border-color: var(--accent); transfor
 .login-card .google-btn { justify-content: center; width: 100%; min-height: 52px; font-size: 16px; }
 .login-card small { color: var(--muted); font-size: 12px; }
 .splash { display: grid; height: 100%; place-items: center; color: var(--sub); }
+
+/* Settings: connect YouTube */
+.connect-yt h3 { margin: 16px 0 6px; font-size: 14px; }
+.connect-yt ol { margin: 0; padding-left: 20px; color: var(--sub); font-size: 13px; line-height: 1.9; }
+.connect-yt code { padding: 1px 5px; border-radius: 5px; background: var(--bg); color: var(--text); font-size: 12px; }
+.connect-yt .inline-btn { display: inline-block; margin: 0 2px; padding: 3px 10px !important; border-radius: 7px !important; background: var(--accent) !important; color: #fff !important; font-size: 12px !important; font-weight: 650; text-decoration: none; }
