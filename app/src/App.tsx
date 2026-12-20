@@ -31,7 +31,7 @@ export default function App() {
   const toast = useUI(s => s.toast);
   const dataVersion = useCloud(s => s.dataVersion);
   useEffect(() => { void initSync(); }, []);
-  const page = links.find(link => link.to === location.pathname)?.label ?? (location.pathname === '/watch' ? 'Now playing' : 'Workspace');
+  const page = links.find(link => link.to === location.pathname)?.label ?? (location.pathname === '/watch' ? 'Now playing' : location.pathname === '/settings' ? 'Settings' : 'Workspace');
 
   useEffect(() => {
     void Promise.resolve()
@@ -83,7 +83,8 @@ export default function App() {
               <Icon path={links[1].icon} /><span>Search videos</span><kbd>Ctrl K</kbd>
             </button>
             <a className="yt-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube in a new tab">YouTube ↗</a>
-            <span className="privacy-status"><i /> Local &amp; private</span>
+            <span className="privacy-status desktop-only"><i /> Local &amp; private</span>
+            <div className="mobile-only topbar-account"><AccountCard /></div>
           </div>
         </header>
         <div className="page-scroll">
