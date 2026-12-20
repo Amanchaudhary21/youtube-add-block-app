@@ -373,3 +373,19 @@ button.account-card:hover:not(:disabled) { border-color: var(--accent); transfor
   .topbar-account .account-card > span:not(.account-avatar), .topbar-account .account-out { display: none; }
   .topbar-account .account-avatar { width: 34px; height: 34px; }
 }
+
+/* phones: bigger top bar and bottom tab bar, easy to read at a glance */
+@media (max-width: 760px) {
+  .topbar { min-height: 68px; padding: 10px 16px; }
+  .topbar-title > span { font-size: 10px; }
+  .topbar-title strong { font-size: 21px; }
+  .yt-link { padding: 10px 14px; font-size: 13px; border-radius: 10px; }
+  .topbar-account .account-card { width: 44px; height: 44px; }
+  .topbar-account .account-avatar { width: 38px; height: 38px; }
+  .sidebar { height: calc(74px + env(safe-area-inset-bottom)); }
+  .nav-link, .settings-link { min-height: 64px; gap: 4px; }
+  .nav-link svg { width: 26px; height: 26px; }
+  .nav-link span { font-size: 12px; }
+  .page-scroll { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(88px + env(safe-area-inset-bottom)); }
+}

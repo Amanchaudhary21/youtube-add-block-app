@@ -12,10 +12,9 @@ import { initSync } from './sync';
 import { useClipboardAutoplay } from './clipboard';
 import { pv, unwrap } from './api';
 
-const SEARCH_ICON = 'm20.8 20.8-4.4-4.4M18 10.8a7.2 7.2 0 1 1-14.4 0 7.2 7.2 0 0 1 14.4 0Z';
 const links = [
   { to: '/', label: 'Home', icon: 'M3 10.8 12 3l9 7.8v9a1.2 1.2 0 0 1-1.2 1.2h-5.3v-6.2h-5v6.2H4.2A1.2 1.2 0 0 1 3 19.8z' },
-  { to: '/history', label: 'Watch history', icon: 'M3.3 12a8.7 8.7 0 1 0 2.5-6.1L3 8.5M3 4v4.5h4.5M12 7v5l3.2 2' },
+  { to: '/history', label: 'History', icon: 'M3.3 12a8.7 8.7 0 1 0 2.5-6.1L3 8.5M3 4v4.5h4.5M12 7v5l3.2 2' },
   { to: '/favorites', label: 'Favorites', icon: 'M20.4 8.5c0 4.1-8.4 10-8.4 10s-8.4-5.9-8.4-10a4.2 4.2 0 0 1 8.4-1.1 4.2 4.2 0 0 1 8.4 1.1Z' },
   { to: '/playlists', label: 'Playlists', icon: 'M4 5h16M4 10h16M4 15h10M4 20h10M18 15v6m-3-3h6' },
 ];
@@ -82,9 +81,6 @@ export default function App() {
         <header className="topbar">
           <div className="topbar-title"><span>YOUTUBE AD BLOCK APP</span><strong>{page}</strong></div>
           <div className="topbar-actions">
-            <button className="quick-search" onClick={focusSearch} aria-label="Search videos (Ctrl+K)">
-              <Icon path={SEARCH_ICON} /><span>Search videos</span><kbd>Ctrl K</kbd>
-            </button>
             <a className="yt-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube in a new tab">YouTube ↗</a>
             <span className="privacy-status desktop-only"><i /> Local &amp; private</span>
             <div className="mobile-only topbar-account"><AccountCard /></div>
