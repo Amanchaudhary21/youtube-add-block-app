@@ -8,7 +8,8 @@ import Playlists from './pages/Playlists';
 import Settings from './pages/Settings';
 import { useCloud, useUI } from './store';
 import AccountCard from './components/AccountCard';
-import { initSync } from './sync';
+import LoginScreen from './components/LoginScreen';
+import { initSync, syncAvailable } from './sync';
 import { useClipboardAutoplay } from './clipboard';
 import { pv, unwrap } from './api';
 
@@ -29,6 +30,8 @@ export default function App() {
   const show = useUI(s => s.show);
   const toast = useUI(s => s.toast);
   const dataVersion = useCloud(s => s.dataVersion);
+  const authReady = useCloud(s => s.authReady);
+  const signedIn = useCloud(s => !!s.account);
   useEffect(() => { void initSync(); }, []);
   useClipboardAutoplay();
   // search lives on Home: go there and put the cursor in the box
@@ -49,6 +52,10 @@ export default function App() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [nav, show]);
+
+  // the website opens on a sign-in screen; the app shows only after signing in with Google
+  if (syncAvailable && !authReady) return <div className="splash">Loading…</div>;
+  if (syncAvailable && !signedIn) return <><LoginScreen />{toast && <div className={`toast ${toast.kind}`} role="status">{toast.msg}</div>}</>;
 
   return (
     <div className="shell">

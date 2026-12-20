@@ -10,7 +10,8 @@ import { useCloud, useUI } from './store';
 // device signed in with that account. The library is one Firestore document per
 // user: users/{uid}. Only browser storage syncs (not the local MySQL mode).
 
-export const syncAvailable = firebaseReady && import.meta.env.MODE !== 'mysql';
+// VITE_NO_LOGIN=1 turns sign-in off (for trying the app locally without a Google account)
+export const syncAvailable = firebaseReady && import.meta.env.MODE !== 'mysql' && import.meta.env.VITE_NO_LOGIN !== '1';
 
 const DEVICE_KEY = 'ytadblock:device';
 const deviceId = (() => {
@@ -105,11 +106,14 @@ let started = false;
 export async function initSync() {
   if (!syncAvailable || started) return;
   started = true; // React StrictMode runs effects twice in development
-  const { auth, authInst } = await firebase();
+  let fb: Fb;
+  try { fb = await firebase(); }
+  catch { useCloud.setState({ authReady: true }); useUI.getState().show('Could not reach Google sign-in. Check your internet.', 'err'); return; }
+  const { auth, authInst } = fb;
   auth.onAuthStateChanged(authInst, user => {
     stop();
-    if (!user) { useCloud.setState({ account: null, sync: 'off' }); return; }
-    useCloud.setState({ account: { name: user.displayName, email: user.email, photo: user.photoURL } });
+    if (!user) { useCloud.setState({ account: null, sync: 'off', authReady: true }); return; }
+    useCloud.setState({ account: { name: user.displayName, email: user.email, photo: user.photoURL }, authReady: true });
     start(user.uid).catch(e => {
       useCloud.setState({ sync: 'error' });
       useUI.getState().show('Could not load your synced library: ' + (e as Error).message, 'err');

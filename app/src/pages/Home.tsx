@@ -28,10 +28,6 @@ export default function Home() {
     <div className="home-page simple-home">
       <Search embedded />
       {!searching && <>
-        <div className="home-shortcuts">
-          <button className="shortcut" onClick={() => nav('/favorites')}><span aria-hidden="true">♡</span> Favorites</button>
-          <button className="shortcut" onClick={() => nav('/playlists')}><span aria-hidden="true">☰</span> Playlists</button>
-        </div>
         <section className="home-section">
           <div className="section-heading"><h2>Recently watched</h2><button className="text-button" onClick={() => nav('/history')}>History <span aria-hidden="true">→</span></button></div>
           {loading ? <div className="loading-row"><span /> Loading…</div>

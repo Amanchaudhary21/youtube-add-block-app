@@ -1,8 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { pv, unwrap } from '../api';
 import type { Playlist, Video } from '../types';
 import { useUI } from '../store';
+
+const bare = (id: string): Video => ({
+  platform: 'youtube', video_id: id, title: null, channel_name: null, duration: null,
+  thumbnail_url: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, video_url: `https://www.youtube.com/watch?v=${id}`
+});
 
 export default function Watch() {
   const [params] = useSearchParams();
@@ -10,19 +15,31 @@ export default function Watch() {
   const show = useUI(s => s.show);
   const id = params.get('v') ?? '';
   const stateVideo = (loc.state as { video?: Video } | null)?.video;
-  const video: Video = stateVideo && stateVideo.video_id === id ? stateVideo : {
-    platform: 'youtube', video_id: id, title: null, channel_name: null, duration: null,
-    thumbnail_url: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, video_url: `https://www.youtube.com/watch?v=${id}`
-  };
+  const [video, setVideo] = useState<Video>(stateVideo && stateVideo.video_id === id ? stateVideo : bare(id));
   const valid = /^[A-Za-z0-9_-]{11}$/.test(id);
   const [fav, setFav] = useState(false);
   const [pls, setPls] = useState<Playlist[]>([]);
+  const [picker, setPicker] = useState(false);
+  const [added, setAdded] = useState<number[]>([]);
+  const [newName, setNewName] = useState('');
   const logged = useRef('');
 
   useEffect(() => {
     if (!valid || logged.current === id) return;
     logged.current = id; // StrictMode guard: record history once per video
-    unwrap(pv().play(video)).catch(e => show((e as Error).message, 'err'));
+    setPicker(false); setAdded([]);
+    const start = async () => {
+      let v = stateVideo && stateVideo.video_id === id ? stateVideo : bare(id);
+      if (!v.title) { // opened from a copied link: look up the title so history and favorites show it
+        try {
+          const r = await fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(v.video_url)}`);
+          if (r.ok) { const o = await r.json(); v = { ...v, title: o.title ?? null, channel_name: o.author_name ?? null }; }
+        } catch { /* keep the bare video */ }
+      }
+      setVideo(v);
+      await unwrap(pv().play(v)).catch(e => show((e as Error).message, 'err'));
+    };
+    void start();
     unwrap(pv().fav.has('youtube', id)).then(setFav).catch(() => {});
     unwrap(pv().pl.list()).then(setPls).catch(() => {});
     // eslint-disable-next-line
@@ -30,10 +47,30 @@ export default function Watch() {
 
   if (!valid) return <p className="error">Invalid video link.</p>;
 
-  const toggleFav = async () => { try { setFav(await unwrap(pv().fav.toggle(video))); } catch (e) { show((e as Error).message, 'err'); } };
-  const addTo = async (plId: number) => {
-    try { show((await unwrap(pv().pl.add(plId, video))) ? 'Added to playlist' : 'Already in that playlist'); }
-    catch (e) { show((e as Error).message, 'err'); }
+  const toggleFav = async () => {
+    try {
+      const now = await unwrap(pv().fav.toggle(video));
+      setFav(now); show(now ? 'Added to Favorites' : 'Removed from Favorites');
+    } catch (e) { show((e as Error).message, 'err'); }
+  };
+  const addTo = async (p: Playlist) => {
+    try {
+      const ok = await unwrap(pv().pl.add(p.id, video));
+      setAdded(a => [...a, p.id]);
+      show(ok ? `Saved to "${p.name}"` : `Already in "${p.name}"`);
+    } catch (e) { show((e as Error).message, 'err'); }
+  };
+  const createAndAdd = async (e: FormEvent) => {
+    e.preventDefault();
+    const name = newName.trim();
+    if (!name) return;
+    try {
+      const plId = await unwrap(pv().pl.create({ name }));
+      await unwrap(pv().pl.add(plId, video));
+      setPls(await unwrap(pv().pl.list()));
+      setAdded(a => [...a, plId]); setNewName('');
+      show(`Saved to new playlist "${name}"`);
+    } catch (x) { show((x as Error).message, 'err'); }
   };
 
   return (
@@ -44,18 +81,34 @@ export default function Watch() {
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
       </div>
       <h1 className="wtitle">{video.title ?? 'Now playing'}</h1>
-      <p className="sub">{video.channel_name}</p>
-      <div className="row">
-        <button onClick={toggleFav}>{fav ? '★ Favorited' : '☆ Favorite'}</button>
-        <select aria-label="Add to playlist" value="" onChange={e => e.target.value && addTo(Number(e.target.value))}>
-          <option value="">{pls.length ? 'Add to playlist…' : 'No playlists yet'}</option>
-          {pls.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
-        </select>
-        <button className="ghost" onClick={() => unwrap(pv().openExternal(video.video_url)).catch(e => show((e as Error).message, 'err'))}>Open on YouTube</button>
+      {video.channel_name && <p className="sub">{video.channel_name}</p>}
+
+      <div className="watch-actions">
+        <button className={`watch-btn${fav ? ' on' : ''}`} onClick={toggleFav} aria-pressed={fav}>
+          <span aria-hidden="true">{fav ? '♥' : '♡'}</span>{fav ? 'In Favorites' : 'Add to Favorites'}
+        </button>
+        <button className={`watch-btn${picker ? ' on' : ''}`} onClick={() => setPicker(p => !p)} aria-expanded={picker}>
+          <span aria-hidden="true">＋</span>Save to Playlist
+        </button>
       </div>
-      <p className="sub">Playback uses YouTube's privacy-enhanced player (no tracking cookies, usually fewer ads). A website cannot remove ads inside
-        YouTube's player itself; for that, add the free uBlock Origin extension to your browser. If the player says the video is unavailable,
-        its owner has turned off playback on other sites. Use "Open on YouTube".</p>
+
+      {picker && (
+        <div className="playlist-picker">
+          <p className="picker-title">Choose a playlist</p>
+          {pls.length ? pls.map(p => (
+            <button key={p.id} className={`picker-item${added.includes(p.id) ? ' done' : ''}`} onClick={() => addTo(p)}>
+              <span>{p.name}</span><small>{added.includes(p.id) ? '✓ Saved' : `${p.count} videos`}</small>
+            </button>
+          )) : <p className="sub">No playlists yet. Make one below.</p>}
+          <form className="picker-new" onSubmit={createAndAdd}>
+            <input value={newName} onChange={e => setNewName(e.target.value)} placeholder="New playlist name" maxLength={100} aria-label="New playlist name" />
+            <button disabled={!newName.trim()}>Create &amp; save</button>
+          </form>
+        </div>
+      )}
+
+      <button className="ghost open-yt" onClick={() => unwrap(pv().openExternal(video.video_url)).catch(e => show((e as Error).message, 'err'))}>Open on YouTube</button>
+      <p className="sub">If the player says the video is unavailable, its owner has turned off playback on other sites. Use "Open on YouTube".</p>
     </>
   );
 }

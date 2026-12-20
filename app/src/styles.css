@@ -395,3 +395,30 @@ button.account-card:hover:not(:disabled) { border-color: var(--accent); transfor
 .home-shortcuts .shortcut { display: flex !important; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 16px !important; border: 1px solid var(--border) !important; border-radius: 13px !important; background: var(--panel) !important; color: var(--text) !important; font-size: 15px !important; font-weight: 650; transition: border-color .16s ease, transform .16s ease; }
 .home-shortcuts .shortcut:hover { border-color: var(--accent) !important; transform: translateY(-1px); }
 .home-shortcuts .shortcut span { color: var(--accent); font-size: 20px; }
+
+/* Watch page: Favorites and Playlist buttons under the video */
+.watch-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 10px; }
+.watch-actions .watch-btn { display: flex !important; align-items: center; justify-content: center; gap: 9px; min-height: 50px; padding: 10px 14px !important; border: 1px solid var(--border) !important; border-radius: 12px !important; background: var(--panel) !important; color: var(--text) !important; font-size: 14px !important; font-weight: 650; }
+.watch-actions .watch-btn span { color: var(--accent); font-size: 19px; line-height: 1; }
+.watch-actions .watch-btn.on { border-color: var(--accent) !important; background: var(--accent-soft) !important; }
+.watch-actions .watch-btn:hover { border-color: var(--accent) !important; }
+.playlist-picker { display: grid; gap: 8px; margin-bottom: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 13px; background: var(--panel); }
+.picker-title { margin: 0 0 2px; color: var(--sub); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; }
+.playlist-picker .picker-item { display: flex !important; align-items: center; justify-content: space-between; min-height: 46px; padding: 10px 14px !important; border: 1px solid var(--border) !important; border-radius: 10px !important; background: var(--bg) !important; color: var(--text) !important; font-size: 14px !important; text-align: left; }
+.playlist-picker .picker-item small { color: var(--sub); font-size: 12px; }
+.playlist-picker .picker-item.done { border-color: #3fbf8f !important; }
+.playlist-picker .picker-item.done small { color: #3fbf8f; }
+.picker-new { display: flex; gap: 8px; margin-top: 4px; }
+.picker-new input { flex: 1; min-width: 0; }
+.open-yt { margin: 4px 0 8px; }
+
+/* first screen: sign in before using the app */
+.login-screen { display: grid; min-height: 100%; place-items: center; padding: 24px; background: radial-gradient(circle at 30% 10%, rgb(73 105 237 / 25%), transparent 55%), var(--bg); }
+.login-card { display: grid; width: min(100%, 400px); gap: 16px; padding: 34px 28px; border: 1px solid var(--border); border-radius: 22px; background: var(--panel); box-shadow: var(--shadow); text-align: center; }
+.login-card .brand-mark { width: 64px; height: 64px; margin: 0 auto 4px; border-radius: 20px; }
+.login-card .brand-mark svg { width: 32px; }
+.login-card h1 { margin: 0; font-size: 26px; }
+.login-card p { margin: 0; color: var(--sub); font-size: 14px; line-height: 1.6; }
+.login-card .google-btn { justify-content: center; width: 100%; min-height: 52px; font-size: 16px; }
+.login-card small { color: var(--muted); font-size: 12px; }
+.splash { display: grid; height: 100%; place-items: center; color: var(--sub); }
