@@ -5,8 +5,10 @@ import type { Video } from '../types';
 import { parsePlaylistId, parseYouTubeId } from '../validation';
 import VideoCard, { Empty, Grid, watchLink } from '../components/VideoCard';
 import { useUI } from '../store';
+import { readClipboardVideo, rememberHandled } from '../clipboard';
 
-export default function Search() {
+/** The search box with its results. `embedded` puts it on Home: no page heading, results only after a search. */
+export default function Search({ embedded = false }: { embedded?: boolean }) {
   const nav = useNavigate();
   const show = useUI(s => s.show);
   const [params, setParams] = useSearchParams();
@@ -49,6 +51,13 @@ export default function Search() {
     finally { setSaving(false); }
   };
 
+  const pastePlay = async () => {
+    const r = await readClipboardVideo();
+    if (r?.id) { rememberHandled(r.text); nav(`/watch?v=${r.id}`); return; }
+    if (r?.text.trim()) { setQ(r.text.trim()); setErr('The copied text is not a YouTube video link. Press Search to search for it.'); return; }
+    setErr('Nothing to paste. In YouTube tap Share → Copy link, then come back here.');
+  };
+
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const term = q.trim();
@@ -59,10 +68,11 @@ export default function Search() {
 
   return (
     <>
-      <h1>Search</h1>
+      {!embedded && <h1>Search</h1>}
       <form className="searchbar" onSubmit={submit}>
-        <input autoFocus value={q} onChange={e => setQ(e.target.value)} placeholder="Search YouTube or paste a video or playlist link" aria-label="Search" />
+        <input id="main-search" type="search" autoFocus={!embedded} value={q} onChange={e => setQ(e.target.value)} placeholder="Search YouTube or paste a video or playlist link" aria-label="Search" />
         <button disabled={loading}>{loading ? 'Searching…' : 'Search'}</button>
+        {embedded && <button type="button" className="ghost" onClick={pastePlay}>Paste &amp; play</button>}
       </form>
       {err && <p className="error" role="alert">{err}</p>}
       {res && isList && res.length > 0 && (

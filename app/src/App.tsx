@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import Home from './pages/Home';
-import Search from './pages/Search';
 import Watch from './pages/Watch';
 import History from './pages/History';
 import Favorites from './pages/Favorites';
@@ -10,11 +9,12 @@ import Settings from './pages/Settings';
 import { useCloud, useUI } from './store';
 import AccountCard from './components/AccountCard';
 import { initSync } from './sync';
+import { useClipboardAutoplay } from './clipboard';
 import { pv, unwrap } from './api';
 
+const SEARCH_ICON = 'm20.8 20.8-4.4-4.4M18 10.8a7.2 7.2 0 1 1-14.4 0 7.2 7.2 0 0 1 14.4 0Z';
 const links = [
   { to: '/', label: 'Home', icon: 'M3 10.8 12 3l9 7.8v9a1.2 1.2 0 0 1-1.2 1.2h-5.3v-6.2h-5v6.2H4.2A1.2 1.2 0 0 1 3 19.8z' },
-  { to: '/search', label: 'Discover', icon: 'm20.8 20.8-4.4-4.4M18 10.8a7.2 7.2 0 1 1-14.4 0 7.2 7.2 0 0 1 14.4 0Z' },
   { to: '/history', label: 'Watch history', icon: 'M3.3 12a8.7 8.7 0 1 0 2.5-6.1L3 8.5M3 4v4.5h4.5M12 7v5l3.2 2' },
   { to: '/favorites', label: 'Favorites', icon: 'M20.4 8.5c0 4.1-8.4 10-8.4 10s-8.4-5.9-8.4-10a4.2 4.2 0 0 1 8.4-1.1 4.2 4.2 0 0 1 8.4 1.1Z' },
   { to: '/playlists', label: 'Playlists', icon: 'M4 5h16M4 10h16M4 15h10M4 20h10M18 15v6m-3-3h6' },
@@ -31,6 +31,9 @@ export default function App() {
   const toast = useUI(s => s.toast);
   const dataVersion = useCloud(s => s.dataVersion);
   useEffect(() => { void initSync(); }, []);
+  useClipboardAutoplay();
+  // search lives on Home: go there and put the cursor in the box
+  const focusSearch = () => { nav('/'); setTimeout(() => document.getElementById('main-search')?.focus(), 50); };
   const page = links.find(link => link.to === location.pathname)?.label ?? (location.pathname === '/watch' ? 'Now playing' : location.pathname === '/settings' ? 'Settings' : 'Workspace');
 
   useEffect(() => {
@@ -41,7 +44,7 @@ export default function App() {
     const onKey = (e: KeyboardEvent) => {
       if (!e.ctrlKey) return;
       const k = e.key.toLowerCase();
-      if (k === 'k') { e.preventDefault(); nav('/search'); }
+      if (k === 'k') { e.preventDefault(); focusSearch(); }
       else if (k === 'h') { e.preventDefault(); nav('/history'); }
     };
     window.addEventListener('keydown', onKey);
@@ -79,8 +82,8 @@ export default function App() {
         <header className="topbar">
           <div className="topbar-title"><span>YOUTUBE AD BLOCK APP</span><strong>{page}</strong></div>
           <div className="topbar-actions">
-            <button className="quick-search" onClick={() => nav('/search')} aria-label="Search videos (Ctrl+K)">
-              <Icon path={links[1].icon} /><span>Search videos</span><kbd>Ctrl K</kbd>
+            <button className="quick-search" onClick={focusSearch} aria-label="Search videos (Ctrl+K)">
+              <Icon path={SEARCH_ICON} /><span>Search videos</span><kbd>Ctrl K</kbd>
             </button>
             <a className="yt-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube in a new tab">YouTube ↗</a>
             <span className="privacy-status desktop-only"><i /> Local &amp; private</span>
@@ -90,7 +93,7 @@ export default function App() {
         <div className="page-scroll">
           <Routes key={dataVersion}>
             <Route path="/" element={<Home />} />
-            <Route path="/search" element={<Search />} />
+            <Route path="/search" element={<Home />} />
             <Route path="/watch" element={<Watch />} />
             <Route path="/history" element={<History />} />
             <Route path="/favorites" element={<Favorites />} />
