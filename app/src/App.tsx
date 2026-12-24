@@ -86,14 +86,17 @@ export default function App() {
 
       <main className="content">
         <header className="topbar">
-          <div className="topbar-title"><span>YOUTUBE AD BLOCK APP</span><strong>{page}</strong></div>
+          <div className="topbar-left">
+            <span className="brand-mark mobile-only" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.8v12.4L18 12 8 5.8Z" /></svg></span>
+            <div className="topbar-title"><span>YOUTUBE AD BLOCK APP</span><strong>{page}</strong></div>
+          </div>
           <div className="topbar-actions">
-            <a className="yt-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube in a new tab">YouTube ↗</a>
+            <a className="yt-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="Open YouTube in a new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8v12.4L18 12 8 5.8Z" /></svg>YouTube</a>
             <span className="privacy-status desktop-only"><i /> Local &amp; private</span>
             <div className="mobile-only topbar-account"><AccountCard /></div>
           </div>
         </header>
-        <div className="page-scroll">
+        <div className="page-scroll"><div className="page">
           <Routes key={dataVersion}>
             <Route path="/" element={<Home />} />
             <Route path="/search" element={<Home />} />
@@ -104,7 +107,7 @@ export default function App() {
             <Route path="/settings" element={<Settings />} />
             <Route path="*" element={<Home />} />
           </Routes>
-        </div>
+        </div></div>
       </main>
       {toast && <div className={`toast ${toast.kind}`} role="status">{toast.msg}</div>}
     </div>

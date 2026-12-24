@@ -38,7 +38,7 @@ async function check() {
   button(id);
   if (!id || id === last) return;
   last = id;
-  const { auto = true } = await chrome.storage.sync.get('auto');
+  const { auto = true } = await (globalThis.browser ?? chrome).storage.sync.get('auto');
   // "Back" from the app returns here: don't bounce straight back to the app again
   const back = sessionStorage.getItem('ytab-sent') === id;
   if (auto && !back) { sessionStorage.setItem('ytab-sent', id); openInApp(id); }

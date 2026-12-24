@@ -13,7 +13,7 @@ export default function Favorites() {
   return (
     <>
       <h1>Favorites</h1>
-      {items.length ? <Grid>{items.map(v => <VideoCard key={v.id} v={v} actions={<button className="ghost" onClick={() => unfav(v)}>Remove</button>} />)}</Grid> : <Empty text="No favorites yet. Open a video and press ☆ Favorite." />}
+      {items.length ? <Grid>{items.map(v => <VideoCard key={v.id} v={v} actions={<button className="ghost" onClick={() => unfav(v)}>Remove</button>} />)}</Grid> : <Empty text="No favorites yet. Open a video and tap ♡ Add to Favorites." />}
     </>
   );
 }

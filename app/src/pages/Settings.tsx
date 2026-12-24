@@ -87,7 +87,7 @@ export default function Settings() {
         <p className="sub">Storage: <strong>{mysql ? 'MySQL (this PC)' : 'this browser'}</strong>. Your history, favorites and playlists are saved {where}.
           {mysql ? ' Backups use the same file format as the website, so you can move data between them.' : ' Clearing site data deletes them, so download a backup now and then.'}</p>
       </section>
-      <p className="sub">YouTube Ad Block App 1.1.0</p>
+      <p className="sub">YouTube Ad Block App 1.2.0</p>
     </>
   );
 }

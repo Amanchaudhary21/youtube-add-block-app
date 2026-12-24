@@ -1,16 +1,37 @@
 {
   "manifest_version": 3,
-  "name": "YouTube Ad Block App – Send to App",
-  "version": "1.0.0",
-  "description": "Opens the YouTube video you pick in your YouTube Ad Block App, automatically or with one click.",
+  "name": "YouTube Ad Block App",
+  "version": "2.0.0",
+  "description": "Blocks and skips YouTube ads, and can send videos to your YouTube Ad Block App.",
   "icons": { "16": "icon-16.png", "48": "icon-48.png", "128": "icon-128.png" },
   "action": { "default_popup": "popup.html", "default_icon": { "16": "icon-16.png", "48": "icon-48.png" } },
-  "permissions": ["storage"],
+  "permissions": ["storage", "declarativeNetRequest"],
+  "host_permissions": [
+    "https://*.youtube.com/*",
+    "https://www.youtube-nocookie.com/*",
+    "https://*.doubleclick.net/*",
+    "https://*.googlesyndication.com/*",
+    "https://*.googleadservices.com/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "ads", "enabled": true, "path": "rules.json" }]
+  },
   "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*", "https://www.youtube-nocookie.com/embed/*"],
+      "js": ["adblock.js"],
+      "css": ["adblock.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
     {
       "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
       "js": ["content.js"],
       "run_at": "document_idle"
     }
-  ]
+  ],
+  "browser_specific_settings": {
+    "gecko": { "id": "youtube-ad-block-app@amanchaudhary21.github.io", "strict_min_version": "128.0" },
+    "gecko_android": { "strict_min_version": "128.0" }
+  }
 }

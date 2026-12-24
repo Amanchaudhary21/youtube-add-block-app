@@ -69,10 +69,17 @@ export default function Search({ embedded = false }: { embedded?: boolean }) {
   return (
     <>
       {!embedded && <h1>Search</h1>}
-      <form className="searchbar" onSubmit={submit}>
-        <input id="main-search" type="search" autoFocus={!embedded} value={q} onChange={e => setQ(e.target.value)} placeholder="Search YouTube or paste a video or playlist link" aria-label="Search" />
-        <button disabled={loading}>{loading ? 'Searching…' : 'Search'}</button>
-        {embedded && <button type="button" className="ghost" onClick={pastePlay}>Paste &amp; play</button>}
+      <form className="searchbar big" onSubmit={submit}>
+        <div className="search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.6-3.6" /></svg>
+          <input id="main-search" type="search" enterKeyHint="search" autoFocus={!embedded} value={q} onChange={e => setQ(e.target.value)} placeholder="Search YouTube or paste a link" aria-label="Search" />
+        </div>
+        <div className="search-buttons">
+          <button disabled={loading}>{loading ? 'Searching…' : 'Search'}</button>
+          {embedded && <button type="button" className="ghost" onClick={pastePlay}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="10" height="4" rx="1.5" /><path d="M8 6H6.5A1.5 1.5 0 0 0 5 7.5v12A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 17.5 6H16M10.5 11.5l4 2.5-4 2.5z" /></svg>
+            Paste &amp; play</button>}
+        </div>
       </form>
       {err && <p className="error" role="alert">{err}</p>}
       {res && isList && res.length > 0 && (
