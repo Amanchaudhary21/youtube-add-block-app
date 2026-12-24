@@ -7,3 +7,5 @@ release/
 !.env.example
 # design document, kept out of the public repo
 *.pdf
+
+extension/_metadata/
