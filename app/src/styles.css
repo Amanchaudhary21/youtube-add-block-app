@@ -312,3 +312,10 @@ button.title:hover:not(:disabled) { background: none; color: var(--accent); }
 .account-row > span:last-child { display: grid; min-width: 0; }
 .account-row strong { overflow: hidden; font-size: 16px; text-overflow: ellipsis; white-space: nowrap; }
 .account-row small { overflow: hidden; color: var(--sub); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Watch: ad-free / YouTube player switch */
+.player-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-width: 520px; margin: 12px 0 0; padding: 4px; border: 1px solid var(--border); border-radius: 999px; background: var(--panel); }
+.player-switch button { min-height: 40px; border-radius: 999px; background: transparent; color: var(--sub); font-size: 14px; }
+.player-switch button:hover:not(:disabled) { background: var(--panel2); color: var(--text); }
+.player-switch button.on, .player-switch button.on:hover:not(:disabled) { background: var(--accent); color: #fff; }
+.player-hint { margin: 6px 4px 0; color: var(--muted); font-size: 12px; }

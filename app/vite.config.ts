@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 // Strict CSP only in production builds (dev needs inline scripts for hot reload).
 const csp = (): Plugin => ({
   name: 'csp', apply: 'build',
-  transformIndexHtml: html => html.replace('<head>', `<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://*.firebaseapp.com https://accounts.google.com; connect-src 'self' https://www.googleapis.com https://www.youtube.com https://*.googleapis.com https://apis.google.com; object-src 'none'; base-uri 'none'" />`)
+  transformIndexHtml: html => html.replace('<head>', `<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://yt.chocolatemoo53.com https://*.firebaseapp.com https://accounts.google.com; connect-src 'self' https://www.googleapis.com https://www.youtube.com https://*.googleapis.com https://apis.google.com; object-src 'none'; base-uri 'none'" />`)
 });
 
 export default defineConfig({

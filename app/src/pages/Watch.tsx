@@ -3,6 +3,7 @@ import { useLocation, useSearchParams } from 'react-router-dom';
 import { pv, unwrap } from '../api';
 import type { Playlist, Video } from '../types';
 import { useUI } from '../store';
+import { PlayerMode, playerSrc, savePlayer, savedPlayer } from '../players';
 
 const bare = (id: string): Video => ({
   platform: 'youtube', video_id: id, title: null, channel_name: null, duration: null,
@@ -23,6 +24,8 @@ export default function Watch() {
   const [added, setAdded] = useState<number[]>([]);
   const [newName, setNewName] = useState('');
   const logged = useRef('');
+  const [mode, setMode] = useState<PlayerMode>(savedPlayer);
+  const choose = (m: PlayerMode) => { setMode(m); savePlayer(m); };
 
   useEffect(() => {
     if (!valid || logged.current === id) return;
@@ -76,10 +79,16 @@ export default function Watch() {
   return (
     <>
       <div className="player">
-        {/* privacy-enhanced player: no tracking cookies, and usually fewer ads than youtube.com */}
-        <iframe title="YouTube player" src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1`}
+        <iframe key={mode} title="Video player" src={playerSrc(mode, id)}
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
       </div>
+      <div className="player-switch" role="group" aria-label="Player">
+        <button className={mode === 'adfree' ? 'on' : ''} aria-pressed={mode === 'adfree'} onClick={() => choose('adfree')}>🛡 Ad-free</button>
+        <button className={mode === 'youtube' ? 'on' : ''} aria-pressed={mode === 'youtube'} onClick={() => choose('youtube')}>▶ YouTube player</button>
+      </div>
+      <p className="player-hint">{mode === 'adfree'
+        ? 'No ads. If the video doesn’t load, tap “YouTube player”.'
+        : 'YouTube’s own player: always works, but may show ads.'}</p>
       <h1 className="wtitle">{video.title ?? 'Now playing'}</h1>
       {video.channel_name && <p className="sub">{video.channel_name}</p>}
 
@@ -108,7 +117,6 @@ export default function Watch() {
       )}
 
       <button className="ghost open-yt" onClick={() => unwrap(pv().openExternal(video.video_url)).catch(e => show((e as Error).message, 'err'))}>Open on YouTube</button>
-      <p className="sub">If the player says the video is unavailable, its owner has turned off playback on other sites. Use "Open on YouTube".</p>
     </>
   );
 }
